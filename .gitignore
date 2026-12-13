@@ -1,0 +1,7 @@
+node_modules/
+out/
+out-test/
+out-test-e2e/
+.vscode-test/
+*.vsix
+.DS_Store

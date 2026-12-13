@@ -1,0 +1,444 @@
+{
+  "name": "kurier",
+  "displayName": "Kurier: REST API Client, No Login",
+  "description": "Free REST API client for VS Code. No account, no login. Requests and environments are plain JSON files in your project. Imports Thunder Client and Postman collections.",
+  "version": "1.0.0",
+  "publisher": "kurier",
+  "license": "MIT",
+  "icon": "media/icon.png",
+  "galleryBanner": {
+    "color": "#0f2a3d",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/SusanAcharya/kurier"
+  },
+  "bugs": {
+    "url": "https://github.com/SusanAcharya/kurier/issues"
+  },
+  "homepage": "https://github.com/SusanAcharya/kurier#readme",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Testing",
+    "Other"
+  ],
+  "keywords": [
+    "rest client",
+    "api client",
+    "http client",
+    "thunder client alternative",
+    "postman alternative",
+    "no login",
+    "rest api",
+    "api testing",
+    "http",
+    "curl",
+    "graphql",
+    "thunder client",
+    "postman",
+    "offline",
+    "local"
+  ],
+  "main": "./out/extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "kurier",
+          "title": "Kurier",
+          "icon": "media/activity.svg"
+        }
+      ]
+    },
+    "views": {
+      "kurier": [
+        {
+          "id": "kurier.collections",
+          "name": "Collections"
+        },
+        {
+          "id": "kurier.history",
+          "name": "History"
+        },
+        {
+          "id": "kurier.environments",
+          "name": "Environments"
+        }
+      ]
+    },
+    "viewsWelcome": [
+      {
+        "view": "kurier.collections",
+        "contents": "Send your first request. No account needed.\n[New Request](command:kurier.newRequest)\nComing from Thunder Client or Postman? Bring your collections and environments with you.\n[Import from Thunder Client](command:kurier.importThunder)\n[Import Postman collection](command:kurier.importPostman)\n[New Collection](command:kurier.newCollection)"
+      },
+      {
+        "view": "kurier.history",
+        "contents": "Requests you send show up here."
+      },
+      {
+        "view": "kurier.environments",
+        "contents": "Environments hold variables like {{baseUrl}} or {{token}}.\n[New Environment](command:kurier.newEnvironment)"
+      }
+    ],
+    "commands": [
+      {
+        "command": "kurier.newRequest",
+        "title": "New Request",
+        "category": "Kurier",
+        "icon": "$(add)"
+      },
+      {
+        "command": "kurier.newCollection",
+        "title": "New Collection",
+        "category": "Kurier",
+        "icon": "$(new-folder)"
+      },
+      {
+        "command": "kurier.newEnvironment",
+        "title": "New Environment",
+        "category": "Kurier",
+        "icon": "$(add)"
+      },
+      {
+        "command": "kurier.importThunder",
+        "title": "Import from Thunder Client",
+        "category": "Kurier"
+      },
+      {
+        "command": "kurier.importPostman",
+        "title": "Import Postman Collection or Environment",
+        "category": "Kurier"
+      },
+      {
+        "command": "kurier.importFile",
+        "title": "Import File (Thunder Client, Postman, Kurier)",
+        "category": "Kurier",
+        "icon": "$(cloud-download)"
+      },
+      {
+        "command": "kurier.importCurl",
+        "title": "New Request from cURL",
+        "category": "Kurier"
+      },
+      {
+        "command": "kurier.selectEnvironment",
+        "title": "Select Environment",
+        "category": "Kurier",
+        "icon": "$(server-environment)"
+      },
+      {
+        "command": "kurier.clearHistory",
+        "title": "Clear History",
+        "category": "Kurier",
+        "icon": "$(clear-all)"
+      },
+      {
+        "command": "kurier.refresh",
+        "title": "Refresh",
+        "category": "Kurier",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "kurier.openStorageFolder",
+        "title": "Reveal Data Folder",
+        "category": "Kurier"
+      },
+      {
+        "command": "kurier.openRequest",
+        "title": "Open Request",
+        "category": "Kurier"
+      },
+      {
+        "command": "kurier.newRequestInFolder",
+        "title": "New Request",
+        "icon": "$(add)"
+      },
+      {
+        "command": "kurier.newFolder",
+        "title": "New Folder",
+        "icon": "$(new-folder)"
+      },
+      {
+        "command": "kurier.rename",
+        "title": "Rename"
+      },
+      {
+        "command": "kurier.duplicate",
+        "title": "Duplicate"
+      },
+      {
+        "command": "kurier.delete",
+        "title": "Delete"
+      },
+      {
+        "command": "kurier.copyAsCurl",
+        "title": "Copy as cURL"
+      },
+      {
+        "command": "kurier.runCollection",
+        "title": "Run All Requests",
+        "icon": "$(run-all)"
+      },
+      {
+        "command": "kurier.exportCollection",
+        "title": "Export as Postman v2.1"
+      },
+      {
+        "command": "kurier.openEnvironment",
+        "title": "Edit Environment"
+      },
+      {
+        "command": "kurier.activateEnvironment",
+        "title": "Set Active",
+        "icon": "$(check)"
+      },
+      {
+        "command": "kurier.deleteEnvironment",
+        "title": "Delete Environment"
+      },
+      {
+        "command": "kurier.renameEnvironment",
+        "title": "Rename Environment"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "kurier.newRequest",
+          "when": "view == kurier.collections",
+          "group": "navigation@1"
+        },
+        {
+          "command": "kurier.newCollection",
+          "when": "view == kurier.collections",
+          "group": "navigation@2"
+        },
+        {
+          "command": "kurier.importFile",
+          "when": "view == kurier.collections",
+          "group": "navigation@3"
+        },
+        {
+          "command": "kurier.importThunder",
+          "when": "view == kurier.collections",
+          "group": "import@1"
+        },
+        {
+          "command": "kurier.importPostman",
+          "when": "view == kurier.collections",
+          "group": "import@2"
+        },
+        {
+          "command": "kurier.importCurl",
+          "when": "view == kurier.collections",
+          "group": "import@3"
+        },
+        {
+          "command": "kurier.openStorageFolder",
+          "when": "view == kurier.collections",
+          "group": "z@1"
+        },
+        {
+          "command": "kurier.clearHistory",
+          "when": "view == kurier.history",
+          "group": "navigation"
+        },
+        {
+          "command": "kurier.newEnvironment",
+          "when": "view == kurier.environments",
+          "group": "navigation@1"
+        },
+        {
+          "command": "kurier.selectEnvironment",
+          "when": "view == kurier.environments",
+          "group": "navigation@2"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "kurier.newRequestInFolder",
+          "when": "view == kurier.collections && viewItem =~ /^(collection|folder)$/",
+          "group": "inline@1"
+        },
+        {
+          "command": "kurier.runCollection",
+          "when": "view == kurier.collections && viewItem =~ /^(collection|folder)$/",
+          "group": "inline@2"
+        },
+        {
+          "command": "kurier.newRequestInFolder",
+          "when": "view == kurier.collections && viewItem =~ /^(collection|folder)$/",
+          "group": "1_new@1"
+        },
+        {
+          "command": "kurier.newFolder",
+          "when": "view == kurier.collections && viewItem =~ /^(collection|folder)$/",
+          "group": "1_new@2"
+        },
+        {
+          "command": "kurier.runCollection",
+          "when": "view == kurier.collections && viewItem =~ /^(collection|folder)$/",
+          "group": "2_run@1"
+        },
+        {
+          "command": "kurier.copyAsCurl",
+          "when": "view == kurier.collections && viewItem == request",
+          "group": "2_run@1"
+        },
+        {
+          "command": "kurier.exportCollection",
+          "when": "view == kurier.collections && viewItem == collection",
+          "group": "3_export@1"
+        },
+        {
+          "command": "kurier.rename",
+          "when": "view == kurier.collections",
+          "group": "4_edit@1"
+        },
+        {
+          "command": "kurier.duplicate",
+          "when": "view == kurier.collections && viewItem =~ /^(request|collection)$/",
+          "group": "4_edit@2"
+        },
+        {
+          "command": "kurier.delete",
+          "when": "view == kurier.collections",
+          "group": "4_edit@3"
+        },
+        {
+          "command": "kurier.activateEnvironment",
+          "when": "view == kurier.environments && viewItem == environment",
+          "group": "inline"
+        },
+        {
+          "command": "kurier.activateEnvironment",
+          "when": "view == kurier.environments && viewItem == environment",
+          "group": "1@1"
+        },
+        {
+          "command": "kurier.renameEnvironment",
+          "when": "view == kurier.environments && viewItem =~ /^environment/",
+          "group": "1@2"
+        },
+        {
+          "command": "kurier.deleteEnvironment",
+          "when": "view == kurier.environments && viewItem =~ /^environment/",
+          "group": "1@3"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "kurier.openRequest",
+          "when": "false"
+        },
+        {
+          "command": "kurier.newRequestInFolder",
+          "when": "false"
+        },
+        {
+          "command": "kurier.newFolder",
+          "when": "false"
+        },
+        {
+          "command": "kurier.rename",
+          "when": "false"
+        },
+        {
+          "command": "kurier.duplicate",
+          "when": "false"
+        },
+        {
+          "command": "kurier.delete",
+          "when": "false"
+        },
+        {
+          "command": "kurier.copyAsCurl",
+          "when": "false"
+        },
+        {
+          "command": "kurier.runCollection",
+          "when": "false"
+        },
+        {
+          "command": "kurier.exportCollection",
+          "when": "false"
+        },
+        {
+          "command": "kurier.openEnvironment",
+          "when": "false"
+        },
+        {
+          "command": "kurier.activateEnvironment",
+          "when": "false"
+        },
+        {
+          "command": "kurier.deleteEnvironment",
+          "when": "false"
+        },
+        {
+          "command": "kurier.renameEnvironment",
+          "when": "false"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Kurier",
+      "properties": {
+        "kurier.dataFolder": {
+          "type": "string",
+          "default": ".kurier",
+          "description": "Folder (relative to the first workspace folder) where collections, environments and history are saved. Commit it to share requests with your team."
+        },
+        "kurier.timeout": {
+          "type": "number",
+          "default": 30000,
+          "description": "Request timeout in milliseconds. 0 means no timeout."
+        },
+        "kurier.followRedirects": {
+          "type": "boolean",
+          "default": true,
+          "description": "Follow HTTP redirects."
+        },
+        "kurier.strictSSL": {
+          "type": "boolean",
+          "default": true,
+          "description": "Verify TLS certificates. Turn off for local servers with self-signed certificates."
+        },
+        "kurier.historyLimit": {
+          "type": "number",
+          "default": 100,
+          "description": "How many requests to keep in history."
+        },
+        "kurier.saveHistoryToGit": {
+          "type": "boolean",
+          "default": false,
+          "description": "History is git-ignored by default. Turn on to commit it too."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "watch": "node build.mjs --watch",
+    "typecheck": "tsc --noEmit -p .",
+    "test": "node build.mjs --tests && node --test out-test/*.test.js",
+    "test:e2e": "node build.mjs && node out-test-e2e/run.js",
+    "package": "node build.mjs --production && vsce package --no-dependencies",
+    "vscode:prepublish": "node build.mjs --production"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "1.85.0",
+    "@vscode/test-electron": "^3.1.0",
+    "@vscode/vsce": "^4.1.1",
+    "esbuild": "^0.28.2",
+    "ovsx": "^1.5.0",
+    "typescript": "^5.6.0"
+  }
+}
